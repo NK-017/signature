@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Signature de document</title>
+
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1d2671, #c33764);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1d2671;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        button {
+            background: #1d2671;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #142056;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #c33764;
+            font-weight: bold;
+        }
+
+        i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2><i class="fas fa-file-signature"></i> Signature numérique</h2>
+
+    <form method="POST" action="/" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">
+            <i class="fas fa-pen-nib"></i> Signer le document
+        </button>
+    </form>
+
+    <a href="/verify">
+        <i class="fas fa-check-circle"></i> Vérifier une signature
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vérification de signature</title>
+
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #203a43;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        button {
+            background: #203a43;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #162a32;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .ok {
+            color: green;
+        }
+
+        .bad {
+            color: red;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #0f2027;
+            font-weight: bold;
+        }
+
+        i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2><i class="fas fa-shield-check"></i> Vérification</h2>
+
+    <form method="POST" action="/verify" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">
+            <i class="fas fa-magnifying-glass"></i> Vérifier
+        </button>
+    </form>
+
+    {% if result %}
+        <div class="result {{ 'ok' if 'VALIDE' in result else 'bad' }}">
+            {{ result }}
+        </div>
+    {% endif %}
+
+    <a href="/">
+        <i class="fas fa-arrow-left"></i> Retour à la signature
+    </a>
+</div>
+
+</body>
+</html>
